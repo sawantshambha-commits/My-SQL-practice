@@ -101,25 +101,58 @@ select count(distinct(CustomerID)) from orders;
 select Product, round(sum(TotalPrice), 02) as Revenue
 from Orders
 group by Product;
+
 -- 26. Find the total number of orders for each payment method.
+select PaymentMethod, count(*) as TotalOrders
+from Orders
+group by PaymentMethod;
 
 -- 27. Calculate the average order value for each product.
+select Product, round(avg(TotalPrice),02) as avgorder
+from Orders
+group by Product;
 
 -- 28. Find the total quantity sold for each product.
+select Product, sum(Quantity) as Total_Quantity
+from Orders
+group by Product;
 
 -- 29. Find the number of orders for each order status.
+select OrderStatus, count(*) as Total_Orders
+from Orders
+group by OrderStatus;
 
 -- 30. Identify products whose total revenue is greater than 10,000.
+select Product, round(sum(TotalPrice),02) as Total_Revenue
+from Orders
+group by Product
+having Total_Revenue > 10000;
 
 -- 31. Find customers who have placed more than 2 orders.
+select CustomerID, count(*) as Totalorders
+from Orders
+group by CustomerID
+having Count(*) > 2;
 
 -- 32. Identify referral sources that generated more than 20 orders.
+select ReferralSource, count(*) as TotalOrders
+from Orders
+group by Referralsource
+having count(*) > 20;
 
 -- 33. Extract the year from Order_date and display it along with OrderID.
+select OrderID, year(Order_date) as Year
+from Orders
+order by year;
 
 -- 34. Extract the month number and month name from Order_date.
+select OrderID, month(Order_date) as MonthNumber, monthname(Order_date) as MonthName
+from Orders
+order by Month(Order_date);
 
 -- 35. Find all orders placed in 2024.
+select * from Orders
+where year(Order_date) = "2024";
 
 -- 36. Calculate total revenue generated in each year.
 

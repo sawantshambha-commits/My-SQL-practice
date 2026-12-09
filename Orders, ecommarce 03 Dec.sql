@@ -155,8 +155,16 @@ select * from Orders
 where year(Order_date) = "2024";
 
 -- 36. Calculate total revenue generated in each year.
+select year(Order_date) as year, round(sum(TotalPrice), 02) as Revenue
+from Orders
+group by year;
 
 -- 37. Calculate monthly revenue for the year 2024.
+select monthname(Order_date) as month, Year(Order_date) as year, sum(TotalPrice) as revenue
+from Orders 
+where year(Order_date) = "2024"
+group by month(order_date), monthname(Order_date), Year(Order_date)
+order by month(order_date);
 
 -- 38. Find the number of orders placed in each month, irrespective of year.
 

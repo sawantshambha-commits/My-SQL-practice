@@ -167,18 +167,40 @@ group by month(order_date), monthname(Order_date), Year(Order_date)
 order by month(order_date);
 
 -- 38. Find the number of orders placed in each month, irrespective of year.
+select monthname(Order_date) as month, count(*) as Total_orders
+from Orders
+group by month(order_date), monthname(Order_date)
+order by month(order_date);
 
 -- 39. Find orders placed during the last 30 days available in the dataset.
+select count(*) from Orders
+where order_date > (select max(order_date) - interval 30 day from Orders);
+
+select count(*) as total_order
+from orders
+where datediff((select max(order_date) from Orders), Order_date) < 30;
 
 -- 40. Display all customer IDs in uppercase.
+select upper(CustomerID) from Orders;
 
 -- 41. Extract the first three characters from every OrderID.
+select left(OrderId,03) from Orders;
 
 -- 42. Display customer IDs and their length.
+select CustomerID, length(CustomerID) as length 
+from Orders;
 
 -- 43. Find all orders where CouponCode is NULL or empty.
+select * from Orders
+where CouponCode is null or CouponCode = "";
 
 -- 44. Replace NULL coupon codes with the text No Coupon in the output.
+select OrderID, coalesce(CouponCode, "No CouponCode")
+from orders;
+
+select OrderID,  case when CouponCode is Null or Trim(CouponCode) = "" then "No CouponCode"
+else Couponcode end 
+from orders;
 
 -- 45. Find orders where ShippingAddress contains Main St.
 

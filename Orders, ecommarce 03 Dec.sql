@@ -203,17 +203,30 @@ else Couponcode end
 from orders;
 
 -- 45. Find orders where ShippingAddress contains Main St.
+select * from Orders
+where ShippingAddress like "%Main St";
 
 -- 46. Display the product name along with its first three characters and total character length.
+select Product, left(Product, 03) as 1stthree, length(Product) as length
+from Orders;
 
 -- 47. Create a new column called Order_Category:
 -- - TotalPrice greater than 2,000 = High Value
 -- - TotalPrice between 1,000 and 2,000 = Medium Value
 -- - TotalPrice below 1,000 = Low Value
+select OrderID, TotalPrice, 
+case when TotalPrice > 2000 then "High Value"
+when TotalPrice between 2000 and 1000 then "Medium Value"
+when TotalPrice < 1000 then "Low Value"
+end as Order_Category
+from Orders;
+ 
 -- 48. Classify orders based on quantity:
 -- - Quantity greater than or equal to 4 = Bulk Order
 -- - Quantity between 2 and 3 = Regular Order
 -- - Quantity equal to 1 = Single Item Order
+
+
 -- 49. Create a new column called Delivery_Status:
 -- - Delivered = Completed
 -- - Shipped = In Transit

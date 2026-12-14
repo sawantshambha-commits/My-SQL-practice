@@ -233,9 +233,29 @@ from Orders;
 -- - Pending = Awaiting Processing
 -- - Cancelled = Cancelled
 -- - Returned = Returned
+select case
+when OrderStatus = "Delivered" then "Completed"
+when OrderStatus = "Shipped" then "In Transit"
+when OrderStatus = "Pending" then "Awaiting Processing"
+when OrderStatus = "Cancelled" then "Cancelled"
+when OrderStatus = "Returned" then "Returned"
+end as Delivery_Status, count(*) from Orders
+group by Delivery_Status;
+
 -- 50. Count the number of orders in each order category using conditional aggregation.
+select count(case when Product = "Monitor" then 1 end) as Monitor,
+count(case when Product = "Phone" then 1 end) as Phone,
+count(case when Product = "Tablet" then 1 end) as Tablet,
+count(case when Product = "Chair" then 1 end) as Chair,
+count(case when Product = "Printer" then 1 end) as Printer,
+count(case when Product = "Laptop" then 1 end) as Laptop
+from Orders;
+select Product, count(*) from Orders
+group by Product;
 
 -- 51. Calculate total revenue from each payment method using conditional aggregation.
+select round(sum(case when PaymentMethod = "Debit Card" then TotalPrice else 0 end),02) as Debit_Card 
+from Orders;
 
 -- 52. Calculate the percentage of orders that are cancelled out of total orders.
 

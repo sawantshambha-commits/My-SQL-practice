@@ -225,7 +225,12 @@ from Orders;
 -- - Quantity greater than or equal to 4 = Bulk Order
 -- - Quantity between 2 and 3 = Regular Order
 -- - Quantity equal to 1 = Single Item Order
-
+select OrderID, 
+case when Quantity >= 4 then "Bulk Order"
+when Quantity between 2 and 3 then "Regular Order"
+when Quantity = 1 then "Single Item Order"
+end as Classify_Orders
+from Orders;
 
 -- 49. Create a new column called Delivery_Status:
 -- - Delivered = Completed
@@ -253,12 +258,37 @@ from Orders;
 select Product, count(*) from Orders
 group by Product;
 
+select distinct(PaymentMethod) from orders;
 -- 51. Calculate total revenue from each payment method using conditional aggregation.
-select round(sum(case when PaymentMethod = "Debit Card" then TotalPrice else 0 end),02) as Debit_Card 
+select round(sum(case when PaymentMethod = "Debit Card" then TotalPrice else 0 end),02) as Debit_Card,
+round(sum(case when PaymentMethod = "Online" then TotalPrice else 0 end),02) as Online,
+round(sum(case when PaymentMethod = "Credit Card" then TotalPrice else 0 end),02) as Credit_Card,
+round(sum(case when PaymentMethod = "Gift Card" then TotalPrice else 0 end),02) as Gift_Card,
+round(sum(case when PaymentMethod = "Cash" then TotalPrice else 0 end), 02) as Cash
 from Orders;
 
 -- 52. Calculate the percentage of orders that are cancelled out of total orders.
+with cancelled as (select count(*) as cancelled_orders from orders
+where OrderStatus = "cancelled")
+select cancelled_orders * 100/ count(*) from orders, cancelled;
 
+WITH cancelled AS (
+    SELECT COUNT(*) AS cancelled_orders
+    FROM orders
+    WHERE OrderStatus = 'Cancelled'
+)
+SELECT 
+    ROUND((cancelled_orders * 100.0) / COUNT(*), 2) AS cancelled_percentage
+FROM orders, cancelled;
+
+SELECT ROUND(
+    SUM(CASE
+            WHEN OrderStatus = 'Cancelled' THEN 1
+            ELSE 0
+        END) * 100.0 / COUNT(*),
+    2
+) AS cancelled_percentag
+FROM Orders;
 -- 53. Calculate the percentage contribution of each referral source to total revenue.
 
 -- 54. Find all orders whose TotalPrice is greater than the overall average order value.

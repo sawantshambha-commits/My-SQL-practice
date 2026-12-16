@@ -268,18 +268,7 @@ round(sum(case when PaymentMethod = "Cash" then TotalPrice else 0 end), 02) as C
 from Orders;
 
 -- 52. Calculate the percentage of orders that are cancelled out of total orders.
-with cancelled as (select count(*) as cancelled_orders from orders
-where OrderStatus = "cancelled")
-select cancelled_orders * 100/ count(*) from orders, cancelled;
-
-WITH cancelled AS (
-    SELECT COUNT(*) AS cancelled_orders
-    FROM orders
-    WHERE OrderStatus = 'Cancelled'
-)
-SELECT 
-    ROUND((cancelled_orders * 100.0) / COUNT(*), 2) AS cancelled_percentage
-FROM orders, cancelled;
+		Z3eawq		1	1	Q
 
 SELECT ROUND(
     SUM(CASE

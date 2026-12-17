@@ -268,17 +268,18 @@ round(sum(case when PaymentMethod = "Cash" then TotalPrice else 0 end), 02) as C
 from Orders;
 
 -- 52. Calculate the percentage of orders that are cancelled out of total orders.
-		Z3eawq		1	1	Q
+with abc as (select count(*) as cancelled from orders where OrderStatus = "Cancelled"),
+total as (select count(*) as total_orders from orders)
+select cancelled / total_orders * 100 from abc, total;
 
-SELECT ROUND(
-    SUM(CASE
-            WHEN OrderStatus = 'Cancelled' THEN 1
-            ELSE 0
-        END) * 100.0 / COUNT(*),
-    2
-) AS cancelled_percentag
+SELECT ROUND(SUM(CASE WHEN OrderStatus = 'Cancelled' THEN 1 ELSE 0 END) 
+* 100.0 / COUNT(*),2) AS cancelled_percentag
 FROM Orders;
+
 -- 53. Calculate the percentage contribution of each referral source to total revenue.
+with abc as (select ReferralSource, sum(TotalPrice) as total_ref, sum(TotalPrice) as tp from orders
+group by ReferralSource)
+select Referralsource, total_ref/tp * 100 from abc;
 
 -- 54. Find all orders whose TotalPrice is greater than the overall average order value.
 

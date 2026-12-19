@@ -282,8 +282,15 @@ group by ReferralSource)
 select Referralsource, total_ref/tp * 100 from abc;
 
 -- 54. Find all orders whose TotalPrice is greater than the overall average order value.
+select OrderID, TotalPrice from orders 
+where TotalPrice > (select avg(TotalPrice) from orders);
 
 -- 55. Find products whose average order value is greater than the overall average order value.
+select Product, avg(TotalPrice) as avgorder
+from orders 
+group by Product
+having avgorder > (select avg(TotalPrice) from orders);
+
 
 -- 56. Find customers who have placed at least one order with a value greater than the overall average order value.
 

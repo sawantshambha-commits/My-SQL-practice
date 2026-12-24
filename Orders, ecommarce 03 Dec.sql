@@ -326,9 +326,19 @@ from orders;
 
 -- 62. Rank products based on their total revenue from highest to lowest.
 select Product, sum(TotalPrice) as total, rank() over (order by sum(Totalprice)) from orders group by Product;
+
 -- 63. Find the highest-value order for each product using ROW_NUMBER().
+with abc as(select Product, OrderID, TotalPrice, row_number() over (partition by Product order by TotalPrice desc) as rn from orders)
+select Product, OrderID, TotalPrice
+from abc 
+where rn = 1
+order by TotalPrice desc;
 
 -- 64. Find the second-highest order value in the entire dataset using a window function.
+with abc as (select OrderID, TotalPrice, dense_rank() over (order by TotalPrice desc) as rn
+from orders)
+select * from abc 
+where rn = 2;
 
 -- 65. Calculate the running total of revenue based on Order_date.
 

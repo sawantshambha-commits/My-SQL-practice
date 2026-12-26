@@ -340,7 +340,12 @@ from orders)
 select * from abc 
 where rn = 2;
 
--- 65. Calculate the running total of revenue based on Order_date.
+-- 65. Calculate the running total of revenue based on Order_date.  
+select Order_date, Sum(sum(TotalPrice)) over (order by Order_date) as runningtotal from orders
+group by Order_date
+order by Order_date;
+
+
 
 -- 66. Calculate each order's percentage contribution to the overall revenue.
 
